@@ -21,16 +21,7 @@ class pydb:
         self.domain_list = self._initialize_email_domain_list()
 
     def _initialize_city_list(self):
-        from six import moves
-        import ssl
-
-        path = "US_Cities.txt"
-        if not os.path.isfile(path):
-            context = ssl._create_unverified_context()
-            moves.urllib.request.urlretrieve(
-                "https://raw.githubusercontent.com/tflearn/tflearn.github.io/master/resources/US_Cities.txt",
-                path,
-            )
+        path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "US_Cities.txt")
 
         city_list = []
         with open(path) as fh:
